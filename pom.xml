@@ -8,8 +8,8 @@
     <version>3.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>B3DGS Parent</name>
-    <description>B3DGS Parent</description>
-    <url>https://github.com/b3dgs</url>
+    <description>Parent POM of the B3DGS Java projects: build, quality checks and publishing</description>
+    <url>https://github.com/b3dgs/b3dgs-parent</url>
     <organization>
         <name>Byron 3D Games Studio</name>
         <url>https://www.b3dgs.com</url>
@@ -36,9 +36,9 @@
         </developer>
     </developers>
     <scm>
-        <url>https://github.com/b3dgs/b3dgs</url>
-        <connection>scm:git:git@github.com:b3dgs/b3dgs.git</connection>
-        <developerConnection>scm:git:git@github.com:b3dgs/b3dgs.git</developerConnection>
+        <url>https://github.com/b3dgs/b3dgs-parent</url>
+        <connection>scm:git:git@github.com:b3dgs/b3dgs-parent.git</connection>
+        <developerConnection>scm:git:git@github.com:b3dgs/b3dgs-parent.git</developerConnection>
         <tag>HEAD</tag>
     </scm>
     <distributionManagement>
@@ -48,76 +48,48 @@
         </snapshotRepository>
     </distributionManagement>
     <properties>
-        <maven-minimum.version>3.9.0</maven-minimum.version>
-        <encoding.type>UTF-8</encoding.type>
+        <!-- Java level of the class files (compiler release); a project or one of its modules overrides it. -->
         <jdk.version>21</jdk.version>
-        <maven-bundle.version>6.2.0</maven-bundle.version>
-        <maven-compiler.version>3.16.0</maven-compiler.version>
-        <maven-jar.version>3.5.1</maven-jar.version>
-        <maven-clean.version>3.5.0</maven-clean.version>
-        <maven-source.version>3.4.0</maven-source.version>
-        <maven-javadoc.version>3.12.0</maven-javadoc.version>
-        <maven-surfire.version>3.6.1</maven-surfire.version>
-        <maven-failsafe.version>3.6.1</maven-failsafe.version>
-        <maven-checkstyle.version>3.6.0</maven-checkstyle.version>
-        <maven-site.version>3.22.0</maven-site.version>
-        <maven-deploy.version>3.2.0</maven-deploy.version>
-        <maven-install.version>3.2.0</maven-install.version>
-        <maven-resources.version>3.5.0</maven-resources.version>
-        <maven-dependency.version>3.11.0</maven-dependency.version>
-        <maven-release.version>3.3.1</maven-release.version>
-        <checkstyle.version>14.1.0</checkstyle.version>
-        <pde-target-maven.version>1.0.1</pde-target-maven.version>
-        <maven-gpg.version>3.2.8</maven-gpg.version>
-        <maven-jarsigner.version>3.1.0</maven-jarsigner.version>
-        <nexus-staging-maven.version>1.7.0</nexus-staging-maven.version>
+        <maven.compiler.release>${jdk.version}</maven.compiler.release>
+        <maven-minimum.version>3.9.0</maven-minimum.version>
+        <!-- Version of b3dgs-buildtools: the checkstyle rules, the license header and the suppressions. -->
+        <b3dgs.version>3.0.0-SNAPSHOT</b3dgs.version>
+        <!-- Test framework, inherited in test scope by every project. -->
+        <junit.version>6.1.3</junit.version>
+        <!-- Root package checked by the radial-encapsulation plugin, where a project enables it. -->
+        <radial.base-package>com.b3dgs</radial.base-package>
+        <!-- Kept empty so that "@{argLine}" of the test plugin resolves when the coverage agent does not run. -->
+        <argLine></argLine>
+        <!-- Plugins of the default lifecycle. -->
+        <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
         <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+        <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+        <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
+        <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
+        <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
+        <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
+        <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
+        <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
+        <!-- Quality checks. -->
+        <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
+        <checkstyle.version>14.1.0</checkstyle.version>
+        <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
         <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
         <radial-encapsulation-maven-plugin.version>1.0.2</radial-encapsulation-maven-plugin.version>
-        <maven.resources.overwrite>false</maven.resources.overwrite>
-        <buildtools-project>b3dgs-parent</buildtools-project>
-        <b3dgs.version>3.0.0-SNAPSHOT</b3dgs.version>
-        <slf4j.version>2.0.20</slf4j.version>
-        <jna.version>5.0.0</jna.version>
-        <tycho.version>5.0.4</tycho.version>
+        <!-- Publishing. -->
+        <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
         <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
-        <junit.version>6.1.3</junit.version>
-        <jacoco.version>0.8.16</jacoco.version>
-        <plexus-utils.version>4.2.0</plexus-utils.version>
-        <radial.base-package>com.b3dgs</radial.base-package>
-        <maven.compiler.release>${jdk.version}</maven.compiler.release>
-        <working.dir>${project.basedir}</working.dir>
-        <project.build.sourceEncoding>${encoding.type}</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>${encoding.type}</project.reporting.outputEncoding>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
     <dependencies>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-            <version>${slf4j.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-simple</artifactId>
-            <version>${slf4j.version}</version>
-            <scope>test</scope>
-        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>${junit.version}</version>
             <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.platform</groupId>
-            <artifactId>junit-platform-suite-engine</artifactId>
-            <version>${junit.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.b3dgs</groupId>
-            <artifactId>b3dgs-buildtools</artifactId>
-            <version>${b3dgs.version}</version>
         </dependency>
     </dependencies>
     <repositories>
@@ -140,6 +112,7 @@
             </snapshots>
         </repository>
     </repositories>
+    <!-- The snapshot plugin repository resolves b3dgs-buildtools, a dependency of the checkstyle plugin. -->
     <pluginRepositories>
         <pluginRepository>
             <id>central-plugins</id>
@@ -164,67 +137,25 @@
             <plugins>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-jarsigner-plugin</artifactId>
-                    <version>${maven-jarsigner.version}</version>
-                    <dependencies>
-                        <dependency>
-                            <groupId>org.codehaus.plexus</groupId>
-                            <artifactId>plexus-utils</artifactId>
-                            <version>${plexus-utils.version}</version>
-                        </dependency>
-                    </dependencies>
-                    <executions>
-                        <execution>
-                            <id>sign</id>
-                            <phase>install</phase>
-                            <goals>
-                                <goal>sign</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                    <configuration>
-                        <keystore>${keystore}</keystore>
-                        <alias>${keystore.alias}</alias>
-                        <storepass>${keystore.pass}</storepass>
-                        <keypass>${keystore.key}</keypass>
-                        <arguments>
-                            <argument>-tsa</argument>
-                            <argument>http://timestamp.digicert.com</argument>
-                        </arguments>
-                    </configuration>
+                    <artifactId>maven-clean-plugin</artifactId>
+                    <version>${maven-clean-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-gpg-plugin</artifactId>
-                    <version>${maven-gpg.version}</version>
-                    <executions>
-                        <execution>
-                            <id>sign-artifacts</id>
-                            <phase>verify</phase>
-                            <goals>
-                                <goal>sign</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                    <configuration>
-                        <gpgArguments>
-                            <arg>--pinentry-mode</arg>
-                            <arg>loopback</arg>
-                        </gpgArguments>
-                    </configuration>
+                    <artifactId>maven-enforcer-plugin</artifactId>
+                    <version>${maven-enforcer-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-release-plugin</artifactId>
-                    <version>${maven-release.version}</version>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>${maven-resources-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
-                    <version>${maven-compiler.version}</version>
+                    <version>${maven-compiler-plugin.version}</version>
                     <configuration>
                         <release>${jdk.version}</release>
-                        <encoding>${encoding.type}</encoding>
                         <showDeprecation>true</showDeprecation>
                         <showWarnings>true</showWarnings>
                         <fork>true</fork>
@@ -232,48 +163,27 @@
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-site-plugin</artifactId>
-                    <version>${maven-site.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-deploy-plugin</artifactId>
-                    <version>${maven-deploy.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-install-plugin</artifactId>
-                    <version>${maven-install.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-resources-plugin</artifactId>
-                    <version>${maven-resources.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-dependency-plugin</artifactId>
-                    <version>${maven-dependency.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-jar-plugin</artifactId>
-                    <version>${maven-jar.version}</version>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
                     <configuration>
-                        <archive>
-                            <manifestFile>META-INF/MANIFEST.MF</manifestFile>
-                        </archive>
+                        <!-- Late replacement: the coverage agent sets the property during the build. -->
+                        <argLine>@{argLine}</argLine>
                     </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-clean-plugin</artifactId>
-                    <version>${maven-clean.version}</version>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>${maven-jar-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-source-plugin</artifactId>
+                    <version>${maven-source-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-javadoc-plugin</artifactId>
-                    <version>${maven-javadoc.version}</version>
+                    <version>${maven-javadoc-plugin.version}</version>
                     <configuration>
                         <detectJavaApiLink>false</detectJavaApiLink>
                         <show>protected</show>
@@ -282,35 +192,24 @@
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-surefire-plugin</artifactId>
-                    <version>${maven-surfire.version}</version>
-                    <configuration>
-                        <argLine>
-                            @{argLine} --enable-native-access=ALL-UNNAMED
-                        </argLine>
-                    </configuration>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <version>${maven-install-plugin.version}</version>
                 </plugin>
                 <plugin>
-                    <artifactId>maven-failsafe-plugin</artifactId>
-                    <version>${maven-failsafe.version}</version>
-                    <configuration>
-                        <argLine>
-                            @{argLine} --enable-native-access=ALL-UNNAMED
-                        </argLine>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>integration-test</goal>
-                                <goal>verify</goal>
-                            </goals>
-                        </execution>
-                    </executions>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-deploy-plugin</artifactId>
+                    <version>${maven-deploy-plugin.version}</version>
+                </plugin>
+                <!-- No execution here: only the version of the goals run from the command line. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-dependency-plugin</artifactId>
+                    <version>${maven-dependency-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-checkstyle-plugin</artifactId>
-                    <version>${maven-checkstyle.version}</version>
+                    <version>${maven-checkstyle-plugin.version}</version>
                     <dependencies>
                         <dependency>
                             <groupId>com.puppycrawl.tools</groupId>
@@ -346,159 +245,11 @@
                     </executions>
                 </plugin>
                 <plugin>
-                    <groupId>org.eclipse.tycho</groupId>
-                    <artifactId>tycho-maven-plugin</artifactId>
-                    <version>${tycho.version}</version>
-                    <extensions>true</extensions>
-                </plugin>
-                <plugin>
-                    <groupId>org.eclipse.tycho</groupId>
-                    <artifactId>tycho-gpg-plugin</artifactId>
-                    <version>${tycho.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.eclipse.tycho</groupId>
-                    <artifactId>target-platform-configuration</artifactId>
-                    <version>${tycho.version}</version>
-                    <configuration>
-                        <pomDependencies>wrapAsBundle</pomDependencies>
-                        <executionEnvironment>JavaSE-${jdk.version}</executionEnvironment>
-                        <target>
-                            <artifact>
-                                <groupId>${project.groupId}</groupId>
-                                <artifactId>${project.groupId}.target</artifactId>
-                                <version>${project.version}</version>
-                                <classifier>${project.groupId}.base</classifier>
-                            </artifact>
-                        </target>
-                        <environments>
-                            <environment>
-                                <os>win32</os>
-                                <ws>win32</ws>
-                                <arch>x86</arch>
-                            </environment>
-                            <environment>
-                                <os>win32</os>
-                                <ws>win32</ws>
-                                <arch>x86_64</arch>
-                            </environment>
-                            <environment>
-                                <os>linux</os>
-                                <ws>gtk</ws>
-                                <arch>x86_64</arch>
-                            </environment>
-                            <environment>
-                                <os>macosx</os>
-                                <ws>cocoa</ws>
-                                <arch>x86_64</arch>
-                            </environment>
-                        </environments>
-                    </configuration>
-                </plugin>
-                <plugin>
-                    <groupId>org.eclipse.tycho</groupId>
-                    <artifactId>tycho-compiler-plugin</artifactId>
-                    <version>${tycho.version}</version>
-                    <configuration>
-                        <compilerArgs>
-                            <arg>-parameters</arg>
-                            <arg>-Xdoclint:none</arg>
-                        </compilerArgs>
-                        <encoding>${encoding.type}</encoding>
-                    </configuration>
-                </plugin>
-                <plugin>
-                    <groupId>org.eclipse.tycho</groupId>
-                    <artifactId>tycho-versions-plugin</artifactId>
-                    <version>${tycho.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.eclipse.tycho</groupId>
-                    <artifactId>tycho-p2-repository-plugin</artifactId>
-                    <version>${tycho.version}</version>
-                    <configuration>
-                        <includeAllDependencies>true</includeAllDependencies>
-                    </configuration>
-                </plugin>
-                <plugin>
-                    <groupId>org.eclipse.tycho</groupId>
-                    <artifactId>tycho-surefire-plugin</artifactId>
-                    <version>${tycho.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.eclipse.tycho</groupId>
-                    <artifactId>tycho-packaging-plugin</artifactId>
-                    <version>${tycho.version}</version>
-                    <configuration>
-                        <archive>
-                            <addMavenDescriptor>false</addMavenDescriptor>
-                        </archive>
-                    </configuration>
-                </plugin>
-                <plugin>
-                    <groupId>org.sonatype.central</groupId>
-                    <artifactId>central-publishing-maven-plugin</artifactId>
-                    <version>${central-publishing-maven-plugin.version}</version>
-                    <extensions>true</extensions>
-                    <configuration>
-                        <publishingServerId>central</publishingServerId>
-                        <autoPublish>true</autoPublish>
-                        <waitUntil>published</waitUntil>
-                    </configuration>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.felix</groupId>
-                    <artifactId>maven-bundle-plugin</artifactId>
-                    <version>${maven-bundle.version}</version>
-                    <extensions>true</extensions>
-                    <configuration>
-                        <manifestLocation>META-INF</manifestLocation>
-                        <supportedProjectTypes>
-                            <supportedProjectType>jar</supportedProjectType>
-                        </supportedProjectTypes>
-                        <instructions>
-                            <Import-Package>org.junit;resolution:=optional, *</Import-Package>
-                            <Bundle-RequiredExecutionEnvironment>
-                                JavaSE-${jdk.version}</Bundle-RequiredExecutionEnvironment>
-                            <_removeheaders>
-                                Build-Jdk,Build-Jdk-Spec,Built-By,Bnd-LastModified,Created-By,
-                                Private-Package,Tool,Require-Capability</_removeheaders>
-                        </instructions>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <id>bundle-manifest</id>
-                            <phase>process-classes</phase>
-                            <goals>
-                                <goal>manifest</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                </plugin>
-                <plugin>
-                    <groupId>lt.velykis.maven</groupId>
-                    <artifactId>pde-target-maven-plugin</artifactId>
-                    <version>${pde-target-maven.version}</version>
-                    <executions>
-                        <execution>
-                            <id>pde-target</id>
-                            <goals>
-                                <goal>add-pom-dependencies</goal>
-                            </goals>
-                            <configuration>
-                                <baseDefinition>
-                                    ../${project.groupId}.target/${project.groupId}.base.target</baseDefinition>
-                                <outputFile>
-                                    ../${project.groupId}.target/${project.groupId}.target.target</outputFile>
-                            </configuration>
-                        </execution>
-                    </executions>
-                </plugin>
-                <plugin>
                     <groupId>org.jacoco</groupId>
                     <artifactId>jacoco-maven-plugin</artifactId>
-                    <version>${jacoco.version}</version>
+                    <version>${jacoco-maven-plugin.version}</version>
                 </plugin>
+                <!-- Enabled by the profile "sonar": the analysis runs in the verify phase. -->
                 <plugin>
                     <groupId>org.sonarsource.scanner.maven</groupId>
                     <artifactId>sonar-maven-plugin</artifactId>
@@ -513,6 +264,7 @@
                         </execution>
                     </executions>
                 </plugin>
+                <!-- Not enabled here: a project that wants the package dependency rule declares the plugin. -->
                 <plugin>
                     <groupId>com.b3dgs.radialencapsulation</groupId>
                     <artifactId>radial-encapsulation-maven-plugin</artifactId>
@@ -532,38 +284,65 @@
                         </execution>
                     </executions>
                 </plugin>
+                <!-- Enabled by the profile "sign". -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-gpg-plugin</artifactId>
+                    <version>${maven-gpg-plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <id>sign-artifacts</id>
+                            <phase>verify</phase>
+                            <goals>
+                                <goal>sign</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                    <configuration>
+                        <gpgArguments>
+                            <arg>--pinentry-mode</arg>
+                            <arg>loopback</arg>
+                        </gpgArguments>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.sonatype.central</groupId>
+                    <artifactId>central-publishing-maven-plugin</artifactId>
+                    <version>${central-publishing-maven-plugin.version}</version>
+                    <extensions>true</extensions>
+                    <configuration>
+                        <publishingServerId>central</publishingServerId>
+                        <autoPublish>true</autoPublish>
+                        <waitUntil>published</waitUntil>
+                    </configuration>
+                </plugin>
             </plugins>
         </pluginManagement>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-checkstyle-plugin</artifactId>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-failsafe-plugin</artifactId>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
+                <artifactId>maven-enforcer-plugin</artifactId>
                 <executions>
                     <execution>
-                        <id>attach-javadocs</id>
-                        <phase>verify</phase>
+                        <id>enforce-maven</id>
                         <goals>
-                            <goal>jar</goal>
+                            <goal>enforce</goal>
                         </goals>
+                        <configuration>
+                            <rules>
+                                <requireMavenVersion>
+                                    <version>${maven-minimum.version}</version>
+                                </requireMavenVersion>
+                            </rules>
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+            </plugin>
+            <!-- Coverage of the tests, as the XML report read by the Sonar analysis. -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
@@ -587,13 +366,10 @@
                     </execution>
                 </executions>
             </plugin>
+            <!-- Sources and Javadoc JARs, required by Maven Central. -->
             <plugin>
-                <groupId>org.apache.felix</groupId>
-                <artifactId>maven-bundle-plugin</artifactId>
-            </plugin>
-            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-source-plugin</artifactId>
-                <version>${maven-source.version}</version>
                 <executions>
                     <execution>
                         <id>attach-sources</id>
@@ -605,51 +381,22 @@
                 </executions>
             </plugin>
             <plugin>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>copy-dependencies</id>
-                        <phase>prepare-package</phase>
-                        <goals>
-                            <goal>copy-dependencies</goal>
-                        </goals>
-                        <configuration>
-                            <excludeTransitive>true</excludeTransitive>
-                            <outputDirectory>
-                                ${project.build.directory}/dependencies</outputDirectory>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-enforcer-plugin</artifactId>
-                <version>${maven-enforcer-plugin.version}</version>
+                <artifactId>maven-javadoc-plugin</artifactId>
                 <executions>
                     <execution>
-                        <id>enforce-maven</id>
+                        <id>attach-javadocs</id>
+                        <phase>verify</phase>
                         <goals>
-                            <goal>enforce</goal>
+                            <goal>jar</goal>
                         </goals>
-                        <configuration>
-                            <rules>
-                                <requireMavenVersion>
-                                    <version>${maven-minimum.version}</version>
-                                </requireMavenVersion>
-                            </rules>
-                        </configuration>
                     </execution>
                 </executions>
             </plugin>
         </plugins>
     </build>
     <profiles>
-        <profile>
-            <id>jdk25</id>
-            <properties>
-                <jdk.version>25</jdk.version>
-            </properties>
-        </profile>
+        <!-- Publishing to the Sonatype Central portal (releases) and to its snapshot repository, signed with GPG. -->
         <profile>
             <id>sign</id>
             <build>
@@ -665,6 +412,8 @@
                 </plugins>
             </build>
         </profile>
+        <!-- Sonar analysis in the verify phase; the host, the organization, the project key and the token are given
+             on the command line. -->
         <profile>
             <id>sonar</id>
             <build>
