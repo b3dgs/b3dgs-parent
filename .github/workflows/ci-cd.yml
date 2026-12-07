@@ -74,10 +74,9 @@ jobs:
             $mvnArgs = @(
               "clean",
               "verify",
-              "sonar:sonar",
               "-B",
               "-P",
-             "sonar",
+              "sonar",
               "-Dsonar.host.url=https://sonarcloud.io",
               "-Dsonar.organization=b3dgs",
               "-Dsonar.token=$env:SONAR_TOKEN",
