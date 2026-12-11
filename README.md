@@ -12,7 +12,7 @@ Parent POM of the B3DGS Java projects. It holds what every project shares, and n
 - **Maven:** 3.9.0 or later, checked by the enforcer plugin; the version of every plugin of the build is fixed here.
 - **Package dependency rule:** `radial-encapsulation-maven-plugin` is configured (`radial.base-package`) but not enabled: a project that wants the rule declares the plugin.
 - **Profile `sonar`:** runs the Sonar analysis in the `verify` phase; the host, the organization, the project key and the token are given on the command line.
-- **Profile `sign`:** signs the artifacts with GPG and publishes them to the Sonatype Central portal, snapshots to its snapshot repository.
+- **Profile `sign`:** signs the artifacts with GPG and publishes them to the Sonatype Central portal, snapshots to its snapshot repository. The credentials are those of the server `sonatype-central` in the Maven settings (not `central`, whose credentials Maven sends only to Maven Central itself).
 
 ## Usage
 
