@@ -78,7 +78,7 @@
         <checkstyle.version>14.1.0</checkstyle.version>
         <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
         <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
-        <radial-encapsulation-maven-plugin.version>1.0.2</radial-encapsulation-maven-plugin.version>
+        <radial-encapsulation-maven-plugin.version>1.1.0</radial-encapsulation-maven-plugin.version>
         <!-- Publishing. -->
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
         <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
