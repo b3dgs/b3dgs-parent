@@ -21,7 +21,9 @@ test data and messages. A request in another language is translated before anyth
 - Nothing a single project needs alone: the parent holds what every project shares.
 - Do not rename or remove a property, a profile or a plugin configuration without updating `README.md` and checking
   the projects that inherit it (LionEngine and its codecs): they resolve the snapshot, so a merge reaches them at once.
-- Every plugin and dependency version is a fixed release in a property: no range, no snapshot.
+- Every plugin and dependency version is a fixed release in a property: no range, no snapshot, but the B3DGS projects
+  under development together (`b3dgs-buildtools`, `radial-encapsulation-maven-plugin`), whose snapshot is resolved from
+  the Sonatype Central snapshot repository until their release.
 - Never commit secrets or signing keys, and never skip a check to make a build pass.
 
 ## 3. Versions
