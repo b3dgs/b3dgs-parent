@@ -413,8 +413,9 @@
                 </plugins>
             </build>
         </profile>
-        <!-- Sonar analysis in the verify phase; the host, the organization, the project key and the token are given
-             on the command line. -->
+        <!-- Sonar analysis in the verify phase; the host, the organization and the project key are given on the
+             command line, the token in the environment variable SONAR_TOKEN, which the scanner reads (never
+             -Dsonar.token: the process list and the error messages would show it). -->
         <profile>
             <id>sonar</id>
             <build>
