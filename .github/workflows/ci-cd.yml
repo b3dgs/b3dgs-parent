@@ -71,6 +71,7 @@ jobs:
          env:
             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
          run: |
+            # The scanner reads the token from SONAR_TOKEN of the step environment, never from the command line.
             $mvnArgs = @(
               "clean",
               "verify",
@@ -79,7 +80,6 @@ jobs:
               "sonar",
               "-Dsonar.host.url=https://sonarcloud.io",
               "-Dsonar.organization=b3dgs",
-              "-Dsonar.token=$env:SONAR_TOKEN",
               "-Dsonar.projectKey=b3dgs_b3dgs-parent"
             )
             & mvn @mvnArgs
