@@ -1,5 +1,12 @@
 # B3DGS Parent
-[![Build](https://github.com/b3dgs/b3dgs-parent/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/b3dgs/b3dgs-parent/actions/workflows/ci-cd.yml) [![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=b3dgs_b3dgs-parent&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=b3dgs_b3dgs-parent) [![Maven Central](https://maven-badges.sml.io/maven-central/com.b3dgs/b3dgs-parent/badge.svg)](https://maven-badges.sml.io/maven-central/com.b3dgs/b3dgs-parent) [![Dev](https://img.shields.io/badge/dev-v3.0.0%20SNAPSHOT-yellow.svg)](https://github.com/b3dgs/b3dgs-parent/milestone/1) [![License](https://img.shields.io/github/license/b3dgs/b3dgs-parent)](/LICENSE)
+
+[![Build](https://img.shields.io/github/actions/workflow/status/b3dgs/b3dgs-parent/ci-cd.yml?branch=main&label=build&logo=github)](https://github.com/b3dgs/b3dgs-parent/actions/workflows/ci-cd.yml?query=branch%3Amain)
+[![Version](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fb3dgs%2Fb3dgs-parent%2Fmain%2Fpom.xml&query=%2F*%5Blocal-name%28%29%3D%27project%27%5D%2F*%5Blocal-name%28%29%3D%27version%27%5D&label=version&color=yellow)](https://github.com/b3dgs/b3dgs-parent/releases)
+[![Maven Central](https://maven-badges.sml.io/maven-central/com.b3dgs/b3dgs-parent/badge.svg)](https://maven-badges.sml.io/maven-central/com.b3dgs/b3dgs-parent)
+[![Java](https://img.shields.io/badge/Java-21%2B-orange?logo=openjdk&logoColor=white)](#content)
+[![License](https://img.shields.io/github/license/b3dgs/b3dgs-parent)](LICENSE)
+
+[![Quality gate](https://img.shields.io/sonar/quality_gate/b3dgs_b3dgs-parent?server=https%3A%2F%2Fsonarcloud.io&logo=sonarqubecloud)](https://sonarcloud.io/summary/overall?id=b3dgs_b3dgs-parent)
 
 Parent POM of the B3DGS Java projects. It holds what every project shares, and nothing a single project needs alone.
 
