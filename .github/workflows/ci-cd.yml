@@ -7,6 +7,8 @@ on:
    pull_request:
       branches:
       - main
+   # Started by merge-agent-pr.yml after a merge, which starts no push workflow.
+   workflow_dispatch:
 
 defaults:
    run:
@@ -47,14 +49,14 @@ jobs:
             maven-version: 3.9.14
 
       -  name: Import GPG
-         if: github.event_name == 'push'
+         if: github.ref == 'refs/heads/main'
          uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb
          with:
             gpg_private_key: ${{ secrets.GPG_B64 }}
             passphrase: ${{ env.MAVEN_GPG_PASSPHRASE }}
 
       -  name: Maven settings
-         if: github.event_name == 'push'
+         if: github.ref == 'refs/heads/main'
          uses: s4u/maven-settings-action@4cfd36368400327fd45dcb28f190ae7b85533deb
          with:
             servers: |
@@ -85,7 +87,7 @@ jobs:
             & mvn @mvnArgs
 
       -  name: Deploy
-         if: github.event_name == 'push'
+         if: github.ref == 'refs/heads/main'
          run: |-
             $mvnArgs = @(
               "deploy",
